@@ -1,6 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <TargetFrameworks>net8.0</TargetFrameworks>
     <AssemblyName>DbRouter.SampleApi</AssemblyName>
     <RootNamespace>DbRouter.SampleApi</RootNamespace>
     <IsPackable>false</IsPackable>

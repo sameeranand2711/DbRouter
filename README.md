@@ -2,21 +2,30 @@
 
 DbRouter is a lightweight .NET abstraction for selecting database targets and creating the appropriate database-access object in applications with multiple database connections.
 
-V1 provides static definitions, strongly typed keys, explicit and scoped selection, provider-neutral `DbConnection` creation, Microsoft dependency injection, SQL Server and PostgreSQL providers, and optional EF Core integration. Packages target `net8.0` and `net10.0`.
+V1 provides static definitions, strongly typed keys, explicit and scoped selection, provider-neutral `DbConnection` creation, Microsoft dependency injection, SQL Server and PostgreSQL providers, and optional EF Core integration. Packages target `net10.0`.
 
 DbRouter is not an ORM, repository framework, connection pool, migration framework, secret manager, distributed transaction manager, or database monitoring product.
+
+Requires the .NET 10 SDK. Version `1.0.0-rc.2` drops .NET 8 support. The aggregate forwards public component types using their existing namespaces; it does not rename types or provide .NET 8 runtime compatibility.
 
 ## Packages
 
 | Package | Purpose |
 | --- | --- |
+| `DbRouter` | Aggregate of Core, DependencyInjection, and EntityFrameworkCore, with compatibility type forwarders. |
 | `DbRouter.Core` | Definitions, resolution, scoped-selection and connection contracts; no external packages. |
 | `DbRouter.DependencyInjection` | Microsoft DI registration and provider-neutral connection factory. |
 | `DbRouter.SqlServer` | `Microsoft.Data.SqlClient` connection provider. |
 | `DbRouter.PostgreSql` | `Npgsql` connection provider. |
 | `DbRouter.EntityFrameworkCore` | Optional, provider-neutral EF Core context integration. |
 
-Install Core/DI and only the provider packages the application needs:
+Install `DbRouter` for Core, DI, and EF Core together, or choose individual components. SQL Server and PostgreSQL providers remain separate:
+
+```shell
+dotnet add package DbRouter --version 1.0.0-rc.2
+```
+
+For individual components:
 
 ```shell
 dotnet add package DbRouter.DependencyInjection

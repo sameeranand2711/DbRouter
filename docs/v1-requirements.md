@@ -8,7 +8,7 @@ DbRouter owns routing configuration and object construction. It does not own que
 
 ## Supported frameworks
 
-All V1 library and integration packages target both `net8.0` and `net10.0`. Shared public APIs remain identical across targets. Target-matched dependency versions may differ where a dependency's major version is tied to a target framework; such conditions must be visible in project files and release documentation.
+From 1.0.0-rc.2, all V1 library and integration packages target `net10.0`. The `DbRouter` aggregate package references Core, DependencyInjection, and EntityFrameworkCore and forwards their public types using the existing namespaces.
 
 `net6.0` is not supported.
 
@@ -46,7 +46,7 @@ V1 must provide:
 - Concurrent reads and connection construction are supported after initialization.
 - Mutable static or ambient selection state is forbidden.
 - Each primary public type has its own source file.
-- Builds and tests must pass for `net8.0` and `net10.0` after each implementation stage.
+- Builds and tests must pass for `net10.0` after each implementation stage.
 - Non-EF consumers must not receive EF Core transitively.
 
 ## Sample application gate
