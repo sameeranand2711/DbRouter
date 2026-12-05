@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>DbRouter</AssemblyName>
+    <RootNamespace>DbRouter</RootNamespace>
+    <PackageId>DbRouter</PackageId>
+    <Description>Aggregate package for DbRouter Core, dependency injection, and Entity Framework Core integration, with compatibility type forwarders.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DbRouter.Core\DbRouter.Core.csproj" />
+    <ProjectReference Include="..\DbRouter.DependencyInjection\DbRouter.DependencyInjection.csproj" />
+    <ProjectReference Include="..\DbRouter.EntityFrameworkCore\DbRouter.EntityFrameworkCore.csproj" />
+  </ItemGroup>
+</Project>

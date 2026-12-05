@@ -2,12 +2,14 @@
 
 ## Requirements
 
-- .NET 8 or .NET 10 SDK/runtime
+- .NET 10 SDK/runtime
 - Microsoft dependency injection for the standard registration path
 - one or more ADO.NET provider packages, or custom `IDbConnectionProvider` implementations
 - optional EF Core provider packages only when EF integration is used
 
 ## Install
+
+For Core, dependency injection, and EF Core integration together, install `DbRouter` (`1.0.0-rc.2`). Provider packages are installed separately.
 
 For a mixed SQL Server/PostgreSQL ADO.NET application:
 

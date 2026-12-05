@@ -1,6 +1,6 @@
 # DbRouter Sample API
 
-This .NET 8 minimal API is a runnable DbRouter V1 demonstration with seven logical databases across SQL Server and PostgreSQL. It covers static definition snapshots, a custom definition provider, strongly typed keys, fail-fast validation, explicit and scoped connection resolution, multiple providers, dependency injection, optional EF Core integration, lifecycle ownership, and concurrent resolution.
+This .NET 10 minimal API is a runnable DbRouter V1 demonstration with seven logical databases across SQL Server and PostgreSQL. It covers static definition snapshots, a custom definition provider, strongly typed keys, fail-fast validation, explicit and scoped connection resolution, multiple providers, dependency injection, optional EF Core integration, lifecycle ownership, and concurrent resolution.
 
 No credential is committed. The checked-in connection strings contain hosts, database names, and usernames only. Store passwords with .NET user-secrets or another ASP.NET Core configuration provider.
 
@@ -147,7 +147,7 @@ User-secrets load in the Development environment:
 
 ~~~powershell
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
-dotnet run --project samples/DbRouter.SampleApi/DbRouter.SampleApi.csproj --framework net8.0
+dotnet run --project samples/DbRouter.SampleApi/DbRouter.SampleApi.csproj --framework net10.0
 ~~~
 
 The application can still build and run without database servers when initialization remains disabled. Network-dependent endpoints return normal unavailable responses or `available: false` results.

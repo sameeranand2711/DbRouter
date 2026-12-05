@@ -78,7 +78,7 @@ DbRouter.PostgreSql --> Npgsql
 `-- README.md
 ```
 
-Projects multi-target `net8.0;net10.0`. Central package management fixes dependency versions. Nullable reference types, implicit usings, deterministic builds, package metadata, and warnings-as-errors for library source are configured centrally.
+Projects target `net10.0`. Central package management fixes dependency versions. Nullable reference types, implicit usings, deterministic builds, package metadata, and warnings-as-errors for library source are configured centrally.
 
 ## Definition and resolution flow
 
