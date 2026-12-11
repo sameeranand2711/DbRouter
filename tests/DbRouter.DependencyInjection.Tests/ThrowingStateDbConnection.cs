@@ -38,6 +38,9 @@ internal sealed class ThrowingStateDbConnection : DbConnection
     protected override void Dispose(bool disposing)
     {
         IsDisposed = true;
-        throw new InvalidOperationException($"Dispose failure containing {Secret}");
+        if (disposing)
+        {
+            throw new InvalidOperationException($"Dispose failure containing {Secret}");
+        }
     }
 }
