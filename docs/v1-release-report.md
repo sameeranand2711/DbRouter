@@ -37,7 +37,7 @@ No runtime component retains `IServiceProvider`; DI factory delegates are used o
 | `DbRouter.SqlServer` | Core/DI; `Microsoft.Data.SqlClient` 7.0.2 |
 | `DbRouter.PostgreSql` | Core/DI; `Npgsql` 10.0.3 |
 | `DbRouter.EntityFrameworkCore` | Core/DI; target-matched EF Core |
-| `DbRouter` | Metapackage referencing Core, DI, SqlServer, PostgreSql, EF Core |
+| `DbRouter` | Metapackage referencing Core, DI, EF Core |
 
 The .NET 10 asset uses EF Core 10.0.12 and Microsoft DI 10.x. The provider packages do not depend on EF Core, and the EF package does not depend on a concrete EF database provider. A NuGet advisory query covering direct and transitive dependencies reported no vulnerable packages in any of the six library projects.
 
@@ -80,12 +80,12 @@ Final Release validation on 2026-09-18, updated after test crash fix:
 | --- | --- |
 | Clean solution restore | PASS |
 | Release build | PASS, 0 warnings, 0 errors |
-| `net10.0` tests | PASS, 73 passed, 0 failed, 0 skipped |
+| `net10.0` tests | PASS, 84 passed, 0 failed, 0 skipped |
 | NuGet package construction | PASS, six packages |
 | Direct/transitive vulnerability query | PASS, none reported |
 | Test-host crash fix | PASS, finalization throwing resolved |
 
-The library suite contributes 73 tests: 31 Core, 20 DI/connection-factory, 7 provider, and 15 EF Core tests.
+The library suite contributes 73 tests: 31 Core, 20 DI/connection-factory, 7 provider, and 15 EF Core tests. The metapackage contributes 1 test. The sample application contributes 10 tests. Total: 84 tests.
 
 ## Performance observations
 
@@ -121,8 +121,8 @@ V1 intentionally excludes dynamic refresh, tenant discovery, asynchronous/remote
 
 `CREATE_SAMPLE_APP = true`. A later explicit user instruction authorized `samples/DbRouter.SampleApi`, which demonstrates seven logical databases, heterogeneous ADO.NET providers, scoped selection, and explicit/scoped EF Core usage. Its focused tests require no database server.
 
-The sample branch adds 10 passing .NET 10 integration tests. Whole-solution validation after the live sample update reports 73 passing test executions, zero failures, zero skips, and a Release build with zero warnings/errors. Live validation confirmed all seven configured databases, both concrete providers, mixed-provider access, scoped selection, explicit EF resolution, and scoped EF repository resolution. A direct/transitive advisory query reports no vulnerable package for the sample project.
+The sample branch adds 10 passing .NET 10 integration tests. Whole-solution validation after the live sample update reports 84 passing test executions, zero failures, zero skips, and a Release build with zero warnings/errors. Live validation confirmed all seven configured databases, both concrete providers, mixed-provider access, scoped selection, explicit EF resolution, and scoped EF repository resolution. A direct/transitive advisory query reports no vulnerable package for the sample project.
 
 ## Final delivery status
 
-Agent 05 passes. Agent 00 created [PR #2](https://github.com/sameeranand2711/DbRouter/pull/2) targeting `main`; a human merged it after review. The subsequent sample fix is delivered through open follow-up [PR #3](https://github.com/sameeranand2711/DbRouter/pull/3), also targeting `main`, and remains unmerged for human review. PR #1 was superseded when GitHub closed it during the release-branch rename.
+Agent 05 passes. Agent 00 created [PR #2](https://github.com/sameeranand2711/DbRouter/pull/2) and [PR #3](https://github.com/sameeranand2711/DbRouter/pull/3) targeting `main`; both were merged after human review. PR #1 was superseded when GitHub closed it during the release-branch rename.

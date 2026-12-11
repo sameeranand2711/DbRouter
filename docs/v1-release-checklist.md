@@ -40,9 +40,9 @@
 - [x] Required documentation is complete.
 - [x] Sample application created after `CREATE_SAMPLE_APP` was explicitly set to `true`.
 - [x] Initial release PR opened against `main` and merged after human review: [PR #2](https://github.com/sameeranand2711/DbRouter/pull/2).
-- [x] Follow-up sample-fix PR opened against `main`: [PR #3](https://github.com/sameeranand2711/DbRouter/pull/3).
+- [x] Follow-up sample-fix PR opened against `main` and merged: [PR #3](https://github.com/sameeranand2711/DbRouter/pull/3).
 - [x] Test-host crash from finalization throwing fixed.
 - [ ] Final consumer validation: install six NuGet packages in fresh application.
 - [ ] Real SQL Server/PostgreSQL smoke tests completed.
 
-The sample gate and Agent 05 technical release-readiness gate are complete. PR #2 was merged by a human after review; follow-up PR #3 remains open and unmerged for human review.
+The sample gate and Agent 05 technical release-readiness gate are complete. PR #2 and PR #3 were merged by a human after review.
