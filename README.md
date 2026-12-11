@@ -112,6 +112,40 @@ public sealed class OrderRepository(ApplicationDbContext db)
 
 For deliberate cross-database work, inject `IDbContextResolver<DatabaseKey, ApplicationDbContext>` and call `Create(key)`. Explicit contexts are caller-owned; scoped contexts are container-owned.
 
+## Build and test
+
+The .NET 10 SDK is required. Run these commands from the directory containing `DbRouter.sln`:
+
+```shell
+dotnet build DbRouter.sln -c Release
+dotnet test DbRouter.sln -c Release
+```
+
+**The full solution test run requires live SQL Server and PostgreSQL databases.** The solution includes `DbRouter.SmokeTests`, which opens real connections and executes queries through DbRouter. These tests do not create the databases automatically.
+
+The current smoke-test configuration expects the following local services and existing databases:
+
+| Service | Endpoint | Databases |
+| --- | --- | --- |
+| SQL Server (`dbrouter-mssql-test` Docker container) | `localhost:1433` | `company`, `company_customer`, `company_orders`, `company_reporting` |
+| PostgreSQL (`dbrouter-postgre-test` Docker container) | `localhost:55432` | `operationguard`, `operationguard_inventory`, `operationguard_audit` |
+
+The services must accept the credentials configured in [DatabaseConnectivityTests.cs](tests/DbRouter.SmokeTests/DatabaseConnectivityTests.cs). Use disposable development databases for validation.
+
+To run the tests that do not require live database servers:
+
+```shell
+dotnet test DbRouter.sln -c Release --filter "FullyQualifiedName!~DbRouter.SmokeTests"
+```
+
+To run only the live smoke tests after preparing the databases:
+
+```shell
+dotnet test tests/DbRouter.SmokeTests/DbRouter.SmokeTests.csproj -c Release
+```
+
+The smoke tests currently cover live ADO.NET access. EF Core live validation is a separate check using the sample API. Building the solution and running the sample's automated tests do not require database servers; exercising its live endpoints does.
+
 ## Documentation
 
 - [Getting started](docs/getting-started.md)
