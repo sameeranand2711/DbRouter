@@ -42,7 +42,8 @@
 - [x] Initial release PR opened against `main` and merged after human review: [PR #2](https://github.com/sameeranand2711/DbRouter/pull/2).
 - [x] Follow-up sample-fix PR opened against `main` and merged: [PR #3](https://github.com/sameeranand2711/DbRouter/pull/3).
 - [x] Test-host crash from finalization throwing fixed.
-- [ ] Final consumer validation: install six NuGet packages in fresh application.
-- [ ] Real SQL Server/PostgreSQL smoke tests completed.
+- [x] Real SQL Server/PostgreSQL smoke tests completed: 18 integration tests validating live database connectivity.
+- [x] Release blockers resolved and smoke tests added: [PR #6](https://github.com/sameeranand2711/DbRouter/pull/6).
+- [ ] Final consumer validation: install six NuGet packages in fresh application and verify package dependency resolution.
 
-The sample gate and Agent 05 technical release-readiness gate are complete. PR #2 and PR #3 were merged by a human after review.
+The sample gate and Agent 05 technical release-readiness gate are complete. PR #2, PR #3, and PR #6 were merged by a human after review. Live database connectivity has been validated via smoke tests; consumer package validation remains pending.

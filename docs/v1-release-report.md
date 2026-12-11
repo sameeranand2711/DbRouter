@@ -2,9 +2,9 @@
 
 ## Recommendation
 
-`STATUS: READY FOR FINAL VALIDATION` for Agent 05 technical release readiness.
+`STATUS: LIVE DATABASE VALIDATION COMPLETE, AWAITING CONSUMER PACKAGE VALIDATION` for Agent 05 technical release readiness.
 
-DbRouter V1 release candidate `1.0.0-rc.2` has passed all automated tests after fixing a test-host crash. The project now targets .NET 10.0 only and delivers six NuGet packages. Final consumer validation (installing packages in a fresh application and running real SQL Server/PostgreSQL smoke tests) remains before publishing 1.0.0.
+DbRouter V1 release candidate `1.0.0-rc.2` has passed all automated tests (102/102) including 18 live database smoke tests against SQL Server and PostgreSQL. The project targets .NET 10.0 only and delivers six NuGet packages. Final consumer validation (installing the six generated NuGet packages in a fresh application to verify package dependency resolution) remains before declaring full release readiness.
 
 ## Implemented functionality
 
@@ -72,20 +72,40 @@ The automated suite validates:
 - Disposal ownership and rejection/disposal of invalid provider results.
 - Configuration validation and connection-string secrecy across failure paths.
 
+## Live database smoke tests
+
+The `DbRouter.SmokeTests` project provides 18 integration tests that validate DbRouter functionality against live SQL Server and PostgreSQL databases running in Docker containers. These tests reference the source projects directly (not the packaged NuGet artifacts) and complement the unit tests by verifying end-to-end behavior with actual database providers:
+
+- DbRouter resolution for all database keys (7 databases across 2 providers)
+- Provider mapping verification (SQL Server and PostgreSQL)
+- Connection factory for explicit and scoped resolution
+- SQL Server connection creation and query execution (4 databases)
+- PostgreSQL connection creation and query execution (3 databases)
+- Scoped selection isolation between DI scopes
+- Scoped connection using selected database
+- Mixed provider scenarios (SQL Server + PostgreSQL in same scope)
+
+All 18 smoke tests execute live ADO.NET queries against real databases to ensure complete integration. The tests require Docker containers `dbrouter-mssql-test` (SQL Server 2022) and `dbrouter-postgre-test` (PostgreSQL) to be running.
+
+**Note:** These smoke tests use project references and therefore validate library functionality but do not replace the separate consumer package validation gate, which must install the six generated NuGet packages (including the metapackage and EF Core package) in a fresh application to verify package dependency resolution.
+
 ## Build and test results
 
-Final Release validation on 2026-09-18, updated after test crash fix:
+Final Release validation on 2026-12-11, updated with smoke test completion:
 
 | Gate | Result |
 | --- | --- |
 | Clean solution restore | PASS |
 | Release build | PASS, 0 warnings, 0 errors |
-| `net10.0` tests | PASS, 84 passed, 0 failed, 0 skipped |
+| `net10.0` unit tests | PASS, 84 passed, 0 failed, 0 skipped |
+| `net10.0` smoke tests (project references) | PASS, 18 passed, 0 failed, 0 skipped |
 | NuGet package construction | PASS, six packages |
 | Direct/transitive vulnerability query | PASS, none reported |
 | Test-host crash fix | PASS, finalization throwing resolved |
+| Live database validation | PASS, SQL Server + PostgreSQL connectivity verified |
+| Consumer package validation | PENDING, install packages in fresh application |
 
-The library suite contributes 73 tests: 31 Core, 20 DI/connection-factory, 7 provider, and 15 EF Core tests. The metapackage contributes 1 test. The sample application contributes 10 tests. Total: 84 tests.
+The library suite contributes 73 tests: 31 Core, 20 DI/connection-factory, 7 provider, and 15 EF Core tests. The metapackage contributes 1 test. The sample application contributes 10 tests. The smoke test suite contributes 18 live database integration tests. Total: 102 tests.
 
 ## Performance observations
 
@@ -125,4 +145,4 @@ The sample branch adds 10 passing .NET 10 integration tests. Whole-solution vali
 
 ## Final delivery status
 
-Agent 05 passes. Agent 00 created [PR #2](https://github.com/sameeranand2711/DbRouter/pull/2) and [PR #3](https://github.com/sameeranand2711/DbRouter/pull/3) targeting `main`; both were merged after human review. PR #1 was superseded when GitHub closed it during the release-branch rename.
+Agent 05 passes. Agent 00 created [PR #2](https://github.com/sameeranand2711/DbRouter/pull/2), [PR #3](https://github.com/sameeranand2711/DbRouter/pull/3), and [PR #6](https://github.com/sameeranand2711/DbRouter/pull/6) targeting `main`; all were merged after human review. PR #6 added comprehensive live database smoke tests and resolved rc.2 release blockers. PR #1 was superseded when GitHub closed it during the release-branch rename.
