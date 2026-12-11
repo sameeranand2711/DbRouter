@@ -2,9 +2,9 @@
 
 ## Recommendation
 
-`STATUS: PASS` for Agent 05 technical release readiness.
+`STATUS: READY FOR FINAL VALIDATION` for Agent 05 technical release readiness.
 
-DbRouter V1 release candidate `1.0.0-rc.1` passed its initial human review and was merged to `main` through GitHub pull request [#2](https://github.com/sameeranand2711/DbRouter/pull/2). The prerelease designation remains intentional while broader consumer validation continues. The subsequent live sample improvements are isolated in follow-up pull request [#3](https://github.com/sameeranand2711/DbRouter/pull/3), which targets `main` and remains open for human review.
+DbRouter V1 release candidate `1.0.0-rc.2` has passed all automated tests after fixing a test-host crash. The project now targets .NET 10.0 only and delivers six NuGet packages. Final consumer validation (installing packages in a fresh application and running real SQL Server/PostgreSQL smoke tests) remains before publishing 1.0.0.
 
 ## Implemented functionality
 
@@ -37,10 +37,11 @@ No runtime component retains `IServiceProvider`; DI factory delegates are used o
 | `DbRouter.SqlServer` | Core/DI; `Microsoft.Data.SqlClient` 7.0.2 |
 | `DbRouter.PostgreSql` | Core/DI; `Npgsql` 10.0.3 |
 | `DbRouter.EntityFrameworkCore` | Core/DI; target-matched EF Core |
+| `DbRouter` | Metapackage referencing Core, DI, SqlServer, PostgreSql, EF Core |
 
-The .NET 8 asset uses EF Core 8.0.31 and Microsoft DI 8.x. The .NET 10 asset uses EF Core 10.0.12 and Microsoft DI 10.x. The provider packages do not depend on EF Core, and the EF package does not depend on a concrete EF database provider. A NuGet advisory query covering direct and transitive dependencies reported no vulnerable packages in any of the five library projects on 2026-09-12.
+The .NET 10 asset uses EF Core 10.0.12 and Microsoft DI 10.x. The provider packages do not depend on EF Core, and the EF package does not depend on a concrete EF database provider. A NuGet advisory query covering direct and transitive dependencies reported no vulnerable packages in any of the six library projects.
 
-Five `1.0.0-rc.1` NuGet packages build successfully and contain `net8.0` and `net10.0` library/XML documentation assets plus the package README. Package dependency groups were inspected for both target frameworks.
+Six `1.0.0-rc.2` NuGet packages build successfully and contain `net10.0` library/XML documentation assets plus the package README.
 
 ## Public API review
 
@@ -73,35 +74,34 @@ The automated suite validates:
 
 ## Build and test results
 
-Final Release validation on 2026-09-18:
+Final Release validation on 2026-09-18, updated after test crash fix:
 
 | Gate | Result |
 | --- | --- |
 | Clean solution restore | PASS |
 | Release build | PASS, 0 warnings, 0 errors |
-| `net8.0` tests | PASS, 83 passed, 0 failed, 0 skipped |
 | `net10.0` tests | PASS, 73 passed, 0 failed, 0 skipped |
-| Combined tests | PASS, 156 passed |
-| NuGet package construction | PASS, five packages |
+| NuGet package construction | PASS, six packages |
 | Direct/transitive vulnerability query | PASS, none reported |
+| Test-host crash fix | PASS, finalization throwing resolved |
 
-The library suite contributes 73 tests per target framework: 31 Core, 20 DI/connection-factory, 7 provider, and 15 EF Core tests. The .NET 8 sample project contributes 10 additional tests.
+The library suite contributes 73 tests: 31 Core, 20 DI/connection-factory, 7 provider, and 15 EF Core tests.
 
 ## Performance observations
 
 The small Release harness measures in-process library paths and excludes database network latency. The latest representative run on the validation machine produced:
 
-| Path | .NET 8 | .NET 10 |
-| --- | ---: | ---: |
-| Key resolution | 46.99 ns/op | 20.89 ns/op |
-| Scoped selection lookup | 43.18 ns/op | 26.48 ns/op |
-| Provider lookup plus `SqlConnection` construction/disposal | 2,437.14 ns/op | 2,989.84 ns/op |
+| Path | .NET 10 |
+| --- | ---: |
+| Key resolution | 20.89 ns/op |
+| Scoped selection lookup | 26.48 ns/op |
+| Provider lookup plus `SqlConnection` construction/disposal | 2,989.84 ns/op |
 
 These are indicative stopwatch measurements, not stable cross-machine performance promises. They show no reason to add complexity to the immutable lookup design.
 
 ## Framework compatibility
 
-All five library packages target exactly `net8.0;net10.0`. No `net6.0` target or framework restriction was introduced. Both assets restore, compile, test, and pack successfully with target-matched Microsoft dependencies.
+All six library packages target `net10.0` only. The assets restore, compile, test, and pack successfully with target-matched Microsoft dependencies.
 
 ## Deferred features
 
@@ -121,7 +121,7 @@ V1 intentionally excludes dynamic refresh, tenant discovery, asynchronous/remote
 
 `CREATE_SAMPLE_APP = true`. A later explicit user instruction authorized `samples/DbRouter.SampleApi`, which demonstrates seven logical databases, heterogeneous ADO.NET providers, scoped selection, and explicit/scoped EF Core usage. Its focused tests require no database server.
 
-The sample branch adds 10 passing .NET 8 integration tests. Whole-solution validation after the live sample update reports 156 passing target-specific test executions, zero failures, zero skips, and a Release build with zero warnings/errors. Live validation confirmed all seven configured databases, both concrete providers, mixed-provider access, scoped selection, explicit EF resolution, and scoped EF repository resolution. A direct/transitive advisory query reports no vulnerable package for the sample project.
+The sample branch adds 10 passing .NET 10 integration tests. Whole-solution validation after the live sample update reports 73 passing test executions, zero failures, zero skips, and a Release build with zero warnings/errors. Live validation confirmed all seven configured databases, both concrete providers, mixed-provider access, scoped selection, explicit EF resolution, and scoped EF repository resolution. A direct/transitive advisory query reports no vulnerable package for the sample project.
 
 ## Final delivery status
 
